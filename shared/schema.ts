@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { pgTable, text, varchar } from "drizzle-orm/pg-core";
+import { pgTable, text, varchar, integer, jsonb, boolean } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -16,3 +16,83 @@ export const insertUserSchema = createInsertSchema(users).pick({
 
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
+
+export interface GameChoice {
+  id: string;
+  text: string;
+  outcome: "success" | "failure" | "neutral";
+  assetChange: number;
+  xpGain: number;
+  explanation: string;
+}
+
+export interface ScenarioScene {
+  id: string;
+  title: string;
+  description: string;
+  year: number;
+  historicalContext: string;
+  choices: GameChoice[];
+  chartData?: ChartDataPoint[];
+  financialTerms?: FinancialTerm[];
+}
+
+export interface ChartDataPoint {
+  year: number;
+  month: string;
+  value: number;
+  event?: string;
+}
+
+export interface FinancialTerm {
+  term: string;
+  definition: string;
+}
+
+export interface Scenario {
+  id: string;
+  title: string;
+  subtitle: string;
+  era: string;
+  difficulty: "easy" | "medium" | "hard";
+  duration: string;
+  description: string;
+  learningObjectives: string[];
+  scenes: ScenarioScene[];
+  isLocked: boolean;
+  requiredLevel: number;
+}
+
+export interface GameMode {
+  id: string;
+  title: string;
+  titleEn: string;
+  description: string;
+  icon: string;
+  isAvailable: boolean;
+  comingSoon?: boolean;
+}
+
+export interface UserGameState {
+  id: string;
+  level: number;
+  xp: number;
+  xpToNextLevel: number;
+  totalAssets: number;
+  completedScenarios: string[];
+  currentScenario: string | null;
+  currentSceneIndex: number;
+  badges: string[];
+}
+
+export const defaultUserGameState: UserGameState = {
+  id: "default-user",
+  level: 1,
+  xp: 0,
+  xpToNextLevel: 100,
+  totalAssets: 10000,
+  completedScenarios: [],
+  currentScenario: null,
+  currentSceneIndex: 0,
+  badges: [],
+};

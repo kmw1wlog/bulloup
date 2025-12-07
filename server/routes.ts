@@ -1,16 +1,45 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
+import { scenarios, gameModes } from "@shared/scenarios";
 
 export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
-  // put application routes here
-  // prefix all routes with /api
+  app.get("/api/scenarios", (_req, res) => {
+    res.json(scenarios);
+  });
 
-  // use storage to perform CRUD operations on the storage interface
-  // e.g. storage.insertUser(user) or storage.getUserByUsername(username)
+  app.get("/api/scenarios/:id", (req, res) => {
+    const scenario = scenarios.find(s => s.id === req.params.id);
+    if (!scenario) {
+      return res.status(404).json({ error: "Scenario not found" });
+    }
+    res.json(scenario);
+  });
+
+  app.get("/api/game-modes", (_req, res) => {
+    res.json(gameModes);
+  });
+
+  app.get("/api/game-state/:userId", async (req, res) => {
+    try {
+      const gameState = await storage.getGameState(req.params.userId);
+      res.json(gameState);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to get game state" });
+    }
+  });
+
+  app.patch("/api/game-state/:userId", async (req, res) => {
+    try {
+      const updatedState = await storage.updateGameState(req.params.userId, req.body);
+      res.json(updatedState);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to update game state" });
+    }
+  });
 
   return httpServer;
 }
