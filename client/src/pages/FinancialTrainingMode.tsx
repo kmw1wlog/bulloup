@@ -296,7 +296,7 @@ export function FinancialTrainingMode({ gameState, onUpdateGameState, onExit }: 
             </motion.div>
           )}
 
-          {phase === "quiz" && selectedLesson && selectedLesson.quiz.length > 0 && (
+          {phase === "quiz" && selectedLesson && selectedLesson.quiz.length > 0 && selectedLesson.quiz[currentQuizIndex] && (
             <motion.div
               key="quiz"
               initial={{ opacity: 0, y: 20 }}

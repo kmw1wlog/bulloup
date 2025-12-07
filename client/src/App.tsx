@@ -10,6 +10,7 @@ import { HistoryMode } from "@/pages/HistoryMode";
 import { ValueInvestingMode } from "@/pages/ValueInvestingMode";
 import { TradingMode } from "@/pages/TradingMode";
 import { FinancialTrainingMode } from "@/pages/FinancialTrainingMode";
+import { DailyQuests } from "@/pages/DailyQuests";
 import NotFound from "@/pages/not-found";
 import { defaultUserGameState, type UserGameState } from "@shared/schema";
 import { Loader2 } from "lucide-react";
@@ -88,6 +89,8 @@ function Router() {
       setLocation("/trading");
     } else if (modeId === "financial-training") {
       setLocation("/financial-training");
+    } else if (modeId === "daily-quests") {
+      setLocation("/daily-quests");
     }
   };
 
@@ -131,6 +134,13 @@ function Router() {
         </Route>
         <Route path="/financial-training">
           <FinancialTrainingMode
+            gameState={currentGameState}
+            onUpdateGameState={handleUpdateGameState}
+            onExit={handleExitScenario}
+          />
+        </Route>
+        <Route path="/daily-quests">
+          <DailyQuests
             gameState={currentGameState}
             onUpdateGameState={handleUpdateGameState}
             onExit={handleExitScenario}

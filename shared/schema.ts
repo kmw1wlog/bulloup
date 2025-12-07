@@ -170,3 +170,51 @@ export interface FinancialLesson {
   difficulty: "easy" | "medium" | "hard";
   xpReward: number;
 }
+
+export interface DailyQuest {
+  id: string;
+  title: string;
+  description: string;
+  type: "history" | "value" | "trading" | "training" | "login" | "streak";
+  target: number;
+  xpReward: number;
+  goldReward: number;
+  badgeReward?: string;
+  icon: string;
+}
+
+export interface QuestProgress {
+  questId: string;
+  current: number;
+  completed: boolean;
+  claimedAt?: string;
+}
+
+export interface Badge {
+  id: string;
+  name: string;
+  description: string;
+  icon: string;
+  rarity: "common" | "rare" | "epic" | "legendary";
+  unlockedAt?: string;
+}
+
+export interface UserQuestState {
+  id: string;
+  gold: number;
+  dailyQuestsProgress: QuestProgress[];
+  earnedBadges: Badge[];
+  lastLoginDate: string;
+  loginStreak: number;
+  questsResetAt: string;
+}
+
+export const defaultUserQuestState: UserQuestState = {
+  id: "default-user",
+  gold: 0,
+  dailyQuestsProgress: [],
+  earnedBadges: [],
+  lastLoginDate: "",
+  loginStreak: 0,
+  questsResetAt: "",
+};

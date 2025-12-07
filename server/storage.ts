@@ -1,4 +1,4 @@
-import { type User, type InsertUser, type UserGameState, defaultUserGameState } from "@shared/schema";
+import { type User, type InsertUser, type UserGameState, type UserQuestState, defaultUserGameState, defaultUserQuestState } from "@shared/schema";
 import { randomUUID } from "crypto";
 
 export interface IStorage {
@@ -7,15 +7,19 @@ export interface IStorage {
   createUser(user: InsertUser): Promise<User>;
   getGameState(userId: string): Promise<UserGameState>;
   updateGameState(userId: string, updates: Partial<UserGameState>): Promise<UserGameState>;
+  getQuestState(userId: string): Promise<UserQuestState>;
+  updateQuestState(userId: string, updates: Partial<UserQuestState>): Promise<UserQuestState>;
 }
 
 export class MemStorage implements IStorage {
   private users: Map<string, User>;
   private gameStates: Map<string, UserGameState>;
+  private questStates: Map<string, UserQuestState>;
 
   constructor() {
     this.users = new Map();
     this.gameStates = new Map();
+    this.questStates = new Map();
   }
 
   async getUser(id: string): Promise<User | undefined> {
@@ -59,6 +63,52 @@ export class MemStorage implements IStorage {
     }
     
     this.gameStates.set(userId, updatedState);
+    return updatedState;
+  }
+
+  async getQuestState(userId: string): Promise<UserQuestState> {
+    const questState = this.questStates.get(userId);
+    if (!questState) {
+      const today = new Date().toISOString().split('T')[0];
+      const newQuestState = { 
+        ...defaultUserQuestState, 
+        id: userId,
+        lastLoginDate: today,
+        questsResetAt: today,
+      };
+      this.questStates.set(userId, newQuestState);
+      return newQuestState;
+    }
+    
+    const today = new Date().toISOString().split('T')[0];
+    if (questState.questsResetAt !== today) {
+      const newLoginStreak = questState.lastLoginDate === this.getYesterday() 
+        ? questState.loginStreak + 1 
+        : 1;
+      const updatedState = {
+        ...questState,
+        dailyQuestsProgress: [],
+        lastLoginDate: today,
+        loginStreak: newLoginStreak,
+        questsResetAt: today,
+      };
+      this.questStates.set(userId, updatedState);
+      return updatedState;
+    }
+    
+    return questState;
+  }
+
+  private getYesterday(): string {
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+    return yesterday.toISOString().split('T')[0];
+  }
+
+  async updateQuestState(userId: string, updates: Partial<UserQuestState>): Promise<UserQuestState> {
+    const currentState = await this.getQuestState(userId);
+    const updatedState = { ...currentState, ...updates };
+    this.questStates.set(userId, updatedState);
     return updatedState;
   }
 }

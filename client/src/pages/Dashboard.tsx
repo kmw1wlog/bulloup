@@ -1,11 +1,14 @@
 import { motion } from "framer-motion";
-import { Sparkles, Target, Clock, TrendingUp, Loader2 } from "lucide-react";
+import { Sparkles, Target, Clock, TrendingUp, Loader2, Gift, Flame } from "lucide-react";
 import { StatusBar } from "@/components/StatusBar";
 import { ModeCard } from "@/components/ModeCard";
 import { useQuery } from "@tanstack/react-query";
-import type { UserGameState, Scenario, GameMode } from "@shared/schema";
+import type { UserGameState, UserQuestState, Scenario, GameMode } from "@shared/schema";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+
+const DEFAULT_USER_ID = "default-user";
 
 interface DashboardProps {
   gameState: UserGameState;
@@ -19,6 +22,10 @@ export function Dashboard({ gameState, onModeSelect }: DashboardProps) {
 
   const { data: gameModes = [], isLoading: modesLoading } = useQuery<GameMode[]>({
     queryKey: ["/api/game-modes"],
+  });
+
+  const { data: questState } = useQuery<UserQuestState>({
+    queryKey: ["/api/quest-state", DEFAULT_USER_ID],
   });
 
   const availableScenarios = scenarios.filter(s => !s.isLocked);
@@ -166,12 +173,28 @@ export function Dashboard({ gameState, onModeSelect }: DashboardProps) {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5 }}
-            className="flex items-center gap-3 mb-6"
+            className="flex flex-wrap items-center justify-between gap-4 mb-6"
           >
-            <h2 className="text-xl md:text-2xl font-bold">게임 모드</h2>
-            <Badge variant="secondary" className="bg-purple-500/20 text-purple-300">
-              4가지 모드
-            </Badge>
+            <div className="flex items-center gap-3">
+              <h2 className="text-xl md:text-2xl font-bold">게임 모드</h2>
+              <Badge variant="secondary" className="bg-purple-500/20 text-purple-300">
+                4가지 모드
+              </Badge>
+            </div>
+            <Button
+              onClick={() => onModeSelect("daily-quests")}
+              className="bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-600 hover:to-orange-600"
+              data-testid="button-daily-quests"
+            >
+              <Gift className="w-4 h-4 mr-2" />
+              일일 퀘스트
+              {questState && questState.loginStreak > 0 && (
+                <Badge variant="secondary" className="ml-2 bg-white/20 text-white">
+                  <Flame className="w-3 h-3 mr-1" />
+                  {questState.loginStreak}일
+                </Badge>
+              )}
+            </Button>
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">

@@ -1,4 +1,4 @@
-import type { Scenario, GameMode, ChartDataPoint, Company, ValueInvestingQuestion, TradingChallenge, FinancialLesson } from "./schema";
+import type { Scenario, GameMode, ChartDataPoint, Company, ValueInvestingQuestion, TradingChallenge, FinancialLesson, DailyQuest, Badge } from "./schema";
 
 export const gameModes: GameMode[] = [
   {
@@ -2305,5 +2305,142 @@ export const scenarios: Scenario[] = [
         ],
       },
     ],
+  },
+];
+
+export const dailyQuests: DailyQuest[] = [
+  {
+    id: "daily-login",
+    title: "오늘도 출석!",
+    description: "게임에 접속하여 투자 공부를 시작하세요",
+    type: "login",
+    target: 1,
+    xpReward: 20,
+    goldReward: 50,
+    icon: "calendar",
+  },
+  {
+    id: "history-complete",
+    title: "역사의 교훈",
+    description: "역사 모드에서 시나리오 1개를 완료하세요",
+    type: "history",
+    target: 1,
+    xpReward: 50,
+    goldReward: 100,
+    icon: "book",
+  },
+  {
+    id: "value-analysis",
+    title: "기업 분석가",
+    description: "가치투자 모드에서 기업 분석 퀴즈 3개를 풀어보세요",
+    type: "value",
+    target: 3,
+    xpReward: 40,
+    goldReward: 80,
+    icon: "search",
+  },
+  {
+    id: "trading-practice",
+    title: "트레이더 연습생",
+    description: "단타투자 모드에서 거래를 5회 이상 수행하세요",
+    type: "trading",
+    target: 5,
+    xpReward: 35,
+    goldReward: 70,
+    icon: "trending-up",
+  },
+  {
+    id: "training-lesson",
+    title: "금융 학습자",
+    description: "재테크 훈련에서 레슨 1개를 완료하세요",
+    type: "training",
+    target: 1,
+    xpReward: 45,
+    goldReward: 90,
+    icon: "graduation-cap",
+  },
+  {
+    id: "streak-3",
+    title: "3일 연속 출석",
+    description: "3일 연속으로 게임에 접속하세요",
+    type: "streak",
+    target: 3,
+    xpReward: 100,
+    goldReward: 200,
+    badgeReward: "streak-beginner",
+    icon: "flame",
+  },
+];
+
+export const allBadges: Badge[] = [
+  {
+    id: "first-login",
+    name: "첫 발걸음",
+    description: "처음으로 게임에 접속했습니다",
+    icon: "rocket",
+    rarity: "common",
+  },
+  {
+    id: "streak-beginner",
+    name: "꾸준한 학습자",
+    description: "3일 연속 출석을 달성했습니다",
+    icon: "flame",
+    rarity: "common",
+  },
+  {
+    id: "streak-master",
+    name: "연속 출석 마스터",
+    description: "7일 연속 출석을 달성했습니다",
+    icon: "star",
+    rarity: "rare",
+  },
+  {
+    id: "history-explorer",
+    name: "역사 탐험가",
+    description: "5개의 역사 시나리오를 완료했습니다",
+    icon: "compass",
+    rarity: "rare",
+  },
+  {
+    id: "value-investor",
+    name: "가치투자 입문자",
+    description: "모든 기업 분석 퀴즈를 완료했습니다",
+    icon: "chart-bar",
+    rarity: "rare",
+  },
+  {
+    id: "trading-pro",
+    name: "트레이딩 고수",
+    description: "단타투자에서 목표 수익률을 달성했습니다",
+    icon: "zap",
+    rarity: "epic",
+  },
+  {
+    id: "financial-expert",
+    name: "금융 전문가",
+    description: "모든 재테크 훈련 레슨을 완료했습니다",
+    icon: "award",
+    rarity: "epic",
+  },
+  {
+    id: "all-rounder",
+    name: "올라운더",
+    description: "모든 게임 모드를 경험했습니다",
+    icon: "trophy",
+    rarity: "legendary",
+  },
+  {
+    id: "gold-collector",
+    name: "황금 수집가",
+    description: "10,000 골드를 모았습니다",
+    icon: "coins",
+    rarity: "epic",
+  },
+  {
+    id: "quest-master",
+    name: "퀘스트 마스터",
+    description: "50개의 일일 퀘스트를 완료했습니다",
+    icon: "medal",
+    rarity: "legendary",
   },
 ];
