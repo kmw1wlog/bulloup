@@ -1,9 +1,9 @@
 import { motion } from "framer-motion";
-import { Sparkles, Target, Clock, TrendingUp } from "lucide-react";
+import { Sparkles, Target, Clock, TrendingUp, Loader2 } from "lucide-react";
 import { StatusBar } from "@/components/StatusBar";
 import { ModeCard } from "@/components/ModeCard";
-import { gameModes, scenarios } from "@/data/scenarios";
-import type { UserGameState } from "@shared/schema";
+import { useQuery } from "@tanstack/react-query";
+import type { UserGameState, Scenario, GameMode } from "@shared/schema";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 
@@ -13,8 +13,38 @@ interface DashboardProps {
 }
 
 export function Dashboard({ gameState, onModeSelect }: DashboardProps) {
+  const { data: scenarios = [], isLoading: scenariosLoading } = useQuery<Scenario[]>({
+    queryKey: ["/api/scenarios"],
+  });
+
+  const { data: gameModes = [], isLoading: modesLoading } = useQuery<GameMode[]>({
+    queryKey: ["/api/game-modes"],
+  });
+
   const availableScenarios = scenarios.filter(s => !s.isLocked);
   const completedCount = gameState.completedScenarios.length;
+
+  if (scenariosLoading || modesLoading) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="flex flex-col items-center gap-4">
+          <Loader2 className="w-8 h-8 animate-spin text-purple-400" />
+          <p className="text-muted-foreground">로딩 중...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (scenarios.length === 0 || gameModes.length === 0) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="flex flex-col items-center gap-4 text-center p-8">
+          <p className="text-lg text-muted-foreground">데이터를 불러올 수 없습니다.</p>
+          <p className="text-sm text-muted-foreground">페이지를 새로고침해 주세요.</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-background">

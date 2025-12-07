@@ -1,13 +1,13 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, ArrowRight, Trophy, Zap, TrendingUp, TrendingDown, Minus, BookOpen, Target } from "lucide-react";
+import { ArrowLeft, ArrowRight, Trophy, Zap, TrendingUp, TrendingDown, Minus, BookOpen, Target, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { StockChart } from "@/components/StockChart";
 import { FinancialTermsDisplay } from "@/components/FinancialTooltip";
-import { scenarios } from "@/data/scenarios";
+import { useQuery } from "@tanstack/react-query";
 import type { Scenario, ScenarioScene, GameChoice, UserGameState } from "@shared/schema";
 
 interface HistoryModeProps {
@@ -26,7 +26,10 @@ interface SceneResult {
 }
 
 export function HistoryMode({ scenarioId, gameState, onUpdateGameState, onExit }: HistoryModeProps) {
-  const scenario = scenarios.find(s => s.id === scenarioId);
+  const { data: scenario, isLoading, isError } = useQuery<Scenario>({
+    queryKey: ["/api/scenarios", scenarioId],
+  });
+
   const [phase, setPhase] = useState<GamePhase>("intro");
   const [currentSceneIndex, setCurrentSceneIndex] = useState(0);
   const [selectedChoice, setSelectedChoice] = useState<GameChoice | null>(null);
@@ -34,6 +37,28 @@ export function HistoryMode({ scenarioId, gameState, onUpdateGameState, onExit }
   const [showConfetti, setShowConfetti] = useState(false);
   const [localAssets, setLocalAssets] = useState(gameState.totalAssets);
   const [localXp, setLocalXp] = useState(gameState.xp);
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="flex flex-col items-center gap-4">
+          <Loader2 className="w-8 h-8 animate-spin text-purple-400" />
+          <p className="text-muted-foreground">시나리오 로딩 중...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (isError) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <Card className="p-8 text-center">
+          <p className="text-lg text-muted-foreground mb-4">시나리오를 불러오는 중 오류가 발생했습니다.</p>
+          <Button onClick={onExit} data-testid="button-error-exit">돌아가기</Button>
+        </Card>
+      </div>
+    );
+  }
 
   if (!scenario) {
     return (
