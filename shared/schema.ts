@@ -9,13 +9,40 @@ export const users = pgTable("users", {
   password: text("password").notNull(),
 });
 
+export const gameStates = pgTable("game_states", {
+  id: varchar("id").primaryKey(),
+  level: integer("level").notNull().default(1),
+  xp: integer("xp").notNull().default(0),
+  xpToNextLevel: integer("xp_to_next_level").notNull().default(100),
+  totalAssets: integer("total_assets").notNull().default(10000),
+  completedScenarios: jsonb("completed_scenarios").notNull().default([]),
+  currentScenario: text("current_scenario"),
+  currentSceneIndex: integer("current_scene_index").notNull().default(0),
+  badges: jsonb("badges").notNull().default([]),
+});
+
+export const questStates = pgTable("quest_states", {
+  id: varchar("id").primaryKey(),
+  gold: integer("gold").notNull().default(0),
+  dailyQuestsProgress: jsonb("daily_quests_progress").notNull().default([]),
+  earnedBadges: jsonb("earned_badges").notNull().default([]),
+  lastLoginDate: text("last_login_date").notNull().default(""),
+  loginStreak: integer("login_streak").notNull().default(0),
+  questsResetAt: text("quests_reset_at").notNull().default(""),
+});
+
 export const insertUserSchema = createInsertSchema(users).pick({
   username: true,
   password: true,
 });
 
+export const insertGameStateSchema = createInsertSchema(gameStates);
+export const insertQuestStateSchema = createInsertSchema(questStates);
+
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
+export type GameStateRow = typeof gameStates.$inferSelect;
+export type QuestStateRow = typeof questStates.$inferSelect;
 
 export interface GameChoice {
   id: string;
