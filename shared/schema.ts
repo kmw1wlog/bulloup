@@ -96,3 +96,77 @@ export const defaultUserGameState: UserGameState = {
   currentSceneIndex: 0,
   badges: [],
 };
+
+export interface Company {
+  id: string;
+  name: string;
+  ticker: string;
+  industry: string;
+  description: string;
+  financials: {
+    revenue: number;
+    netIncome: number;
+    eps: number;
+    per: number;
+    pbr: number;
+    roe: number;
+    debtRatio: number;
+    dividendYield: number;
+  };
+  stockPrice: number;
+  intrinsicValue: number;
+  news: { title: string; sentiment: "positive" | "negative" | "neutral" }[];
+  difficulty: "easy" | "medium" | "hard";
+}
+
+export interface ValueInvestingQuestion {
+  id: string;
+  companyId: string;
+  question: string;
+  options: { id: string; text: string; isCorrect: boolean; explanation: string }[];
+  financialTerm?: FinancialTerm;
+}
+
+export interface TradingCandle {
+  time: string;
+  open: number;
+  high: number;
+  low: number;
+  close: number;
+  volume: number;
+}
+
+export interface TradingChallenge {
+  id: string;
+  title: string;
+  description: string;
+  difficulty: "easy" | "medium" | "hard";
+  duration: string;
+  initialCapital: number;
+  targetProfit: number;
+  candles: TradingCandle[];
+  indicators?: {
+    ma5?: number[];
+    ma20?: number[];
+    rsi?: number[];
+    macd?: { macd: number; signal: number; histogram: number }[];
+  };
+  signals: { time: string; type: "buy" | "sell"; price: number; explanation: string }[];
+}
+
+export interface FinancialLesson {
+  id: string;
+  title: string;
+  category: "bonds" | "forex" | "interest" | "etf" | "derivatives";
+  description: string;
+  content: string;
+  keyTerms: FinancialTerm[];
+  quiz: {
+    id: string;
+    question: string;
+    options: { id: string; text: string; isCorrect: boolean }[];
+    explanation: string;
+  }[];
+  difficulty: "easy" | "medium" | "hard";
+  xpReward: number;
+}

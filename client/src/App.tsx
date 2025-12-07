@@ -7,6 +7,9 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { AnimatePresence } from "framer-motion";
 import { Dashboard } from "@/pages/Dashboard";
 import { HistoryMode } from "@/pages/HistoryMode";
+import { ValueInvestingMode } from "@/pages/ValueInvestingMode";
+import { TradingMode } from "@/pages/TradingMode";
+import { FinancialTrainingMode } from "@/pages/FinancialTrainingMode";
 import NotFound from "@/pages/not-found";
 import { defaultUserGameState, type UserGameState } from "@shared/schema";
 import { Loader2 } from "lucide-react";
@@ -79,6 +82,12 @@ function Router() {
       const scenarioId = modeId.replace("scenario-", "");
       setCurrentScenarioId(scenarioId);
       setLocation(`/history/${scenarioId}`);
+    } else if (modeId === "value-investing") {
+      setLocation("/value-investing");
+    } else if (modeId === "trading") {
+      setLocation("/trading");
+    } else if (modeId === "financial-training") {
+      setLocation("/financial-training");
     }
   };
 
@@ -105,6 +114,27 @@ function Router() {
               onExit={handleExitScenario}
             />
           )}
+        </Route>
+        <Route path="/value-investing">
+          <ValueInvestingMode
+            gameState={currentGameState}
+            onUpdateGameState={handleUpdateGameState}
+            onExit={handleExitScenario}
+          />
+        </Route>
+        <Route path="/trading">
+          <TradingMode
+            gameState={currentGameState}
+            onUpdateGameState={handleUpdateGameState}
+            onExit={handleExitScenario}
+          />
+        </Route>
+        <Route path="/financial-training">
+          <FinancialTrainingMode
+            gameState={currentGameState}
+            onUpdateGameState={handleUpdateGameState}
+            onExit={handleExitScenario}
+          />
         </Route>
         <Route component={NotFound} />
       </Switch>

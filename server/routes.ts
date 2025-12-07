@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { scenarios, gameModes } from "@shared/scenarios";
+import { scenarios, gameModes, companies, valueInvestingQuestions, tradingChallenges, financialLessons } from "@shared/scenarios";
 
 export async function registerRoutes(
   httpServer: Server,
@@ -21,6 +21,22 @@ export async function registerRoutes(
 
   app.get("/api/game-modes", (_req, res) => {
     res.json(gameModes);
+  });
+
+  app.get("/api/companies", (_req, res) => {
+    res.json(companies);
+  });
+
+  app.get("/api/value-investing-questions", (_req, res) => {
+    res.json(valueInvestingQuestions);
+  });
+
+  app.get("/api/trading-challenges", (_req, res) => {
+    res.json(tradingChallenges);
+  });
+
+  app.get("/api/financial-lessons", (_req, res) => {
+    res.json(financialLessons);
   });
 
   app.get("/api/game-state/:userId", async (req, res) => {
