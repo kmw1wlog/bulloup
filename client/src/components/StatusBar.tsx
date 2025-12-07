@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { TrendingUp, Zap, Trophy } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
 import type { UserGameState } from "@shared/schema";
+import { TextSizeToggle } from "./TextSizeToggle";
 
 interface StatusBarProps {
   gameState: UserGameState;
@@ -111,6 +112,8 @@ export function StatusBar({ gameState }: StatusBarProps) {
               </motion.p>
             </div>
           </motion.div>
+
+          <TextSizeToggle />
         </div>
       </div>
     </motion.header>

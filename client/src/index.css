@@ -175,6 +175,72 @@
   }
 }
 
+/* Text Size Accessibility - Senior-friendly large text mode */
+:root {
+  --text-scale: 1;
+}
+
+.text-size-small {
+  --text-scale: 0.9;
+}
+
+.text-size-medium {
+  --text-scale: 1;
+}
+
+.text-size-large {
+  --text-scale: 1.25;
+}
+
+.text-size-small,
+.text-size-medium,
+.text-size-large {
+  font-size: calc(1rem * var(--text-scale));
+}
+
+.text-size-large h1 {
+  font-size: calc(2.5rem * var(--text-scale));
+}
+
+.text-size-large h2 {
+  font-size: calc(1.75rem * var(--text-scale));
+}
+
+.text-size-large h3 {
+  font-size: calc(1.25rem * var(--text-scale));
+}
+
+.text-size-large p,
+.text-size-large span,
+.text-size-large button,
+.text-size-large label {
+  font-size: calc(1rem * var(--text-scale));
+}
+
+.text-size-large .text-xs {
+  font-size: calc(0.85rem * var(--text-scale));
+}
+
+.text-size-large .text-sm {
+  font-size: calc(0.95rem * var(--text-scale));
+}
+
+.text-size-large .text-lg {
+  font-size: calc(1.35rem * var(--text-scale));
+}
+
+.text-size-large .text-xl {
+  font-size: calc(1.5rem * var(--text-scale));
+}
+
+.text-size-large .text-2xl {
+  font-size: calc(1.85rem * var(--text-scale));
+}
+
+.text-size-large .text-3xl {
+  font-size: calc(2.25rem * var(--text-scale));
+}
+
 /**
  * Using the elevate system.
  * Automatic contrast adjustment.

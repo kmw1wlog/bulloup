@@ -14,6 +14,7 @@ import { DailyQuests } from "@/pages/DailyQuests";
 import NotFound from "@/pages/not-found";
 import { defaultUserGameState, type UserGameState } from "@shared/schema";
 import { Loader2 } from "lucide-react";
+import { TextSizeProvider } from "@/components/TextSizeProvider";
 
 const DEFAULT_USER_ID = "default-user";
 
@@ -156,10 +157,12 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <div className="min-h-screen bg-background text-foreground">
-          <Router />
-        </div>
-        <Toaster />
+        <TextSizeProvider>
+          <div className="min-h-screen bg-background text-foreground">
+            <Router />
+          </div>
+          <Toaster />
+        </TextSizeProvider>
       </TooltipProvider>
     </QueryClientProvider>
   );
